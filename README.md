@@ -75,7 +75,7 @@ Todo lo que llega al teléfono queda en `Descargas/ADB Manager Pro`.
 
 ## Instalar en el teléfono
 
-1. Copia el APK al teléfono y ábrelo. Todavía no hay descarga publicada: se obtiene [compilando](#compilar) el proyecto.
+1. Descarga el APK desde [Releases](https://github.com/Alexeiare21/ADB-Manager-Pro/releases) en tu teléfono y ábrelo.
 2. Acepta «Instalar apps desconocidas» para la app desde la que lo abres.
 3. En Samsung, si no deja: Ajustes > Seguridad y privacidad > Bloqueador automático, desactívalo mientras instalas.
 
