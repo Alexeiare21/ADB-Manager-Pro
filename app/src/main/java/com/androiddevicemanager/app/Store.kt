@@ -29,7 +29,12 @@ object Store {
     fun json(key: String, v: JSONObject?) = p.edit().apply { if (v == null) remove(key) else putString(key, v.toString()) }.apply()
 
     /** Carpeta visible en «Mis archivos» donde queda todo lo que se trae al teléfono. */
-    fun folder(sub: String) = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Android Device Manager/$sub").apply { mkdirs() }
+    fun folder(sub: String): File {
+        val down = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS); val home = File(down, "ADB Manager Pro")
+        // La versión 1.0.0 usaba el nombre anterior de la app: se conserva lo que ya hubiera.
+        if (!home.exists()) File(down, "Android Device Manager").renameTo(home)
+        return File(home, sub).apply { mkdirs() }
+    }
 }
 
 /** `nombre.ext`, `nombre (1).ext`… hasta encontrar uno libre. */

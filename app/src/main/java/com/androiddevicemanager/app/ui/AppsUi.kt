@@ -95,7 +95,7 @@ import java.util.Date
     Big("Abrir en ${d.name}", Icons.AutoMirrored.Rounded.OpenInNew) { Ui.act("Abierta en ${d.name}") { Apps.open(l, p) } }
     Group {
         Line(Icons.Rounded.StopCircle, "Detener", "Cierra la app por completo") { Ui.act("${p.label} detenida") { Apps.stop(l, p) } }
-        Line(Icons.Rounded.Download, "Guardar APK en este teléfono", "Queda en Descargas, Android Device Manager, Apps") {
+        Line(Icons.Rounded.Download, "Guardar APK en este teléfono", "Queda en Descargas, ADB Manager Pro, Apps") {
             Tasks.run("Guardar ${p.label}", "De ${d.name}", d.id) { val f = with(Apps) { extract(l, p, Store.folder("Apps")) }; after = "Abrir" to { openFile(f) }; "Guardada: ${f.name}" }; Ui.say("Guardando ${p.label}")
         }
         Hub.saved.filter { it.id != d.id && Hub.links[it.id] != null }.forEach { o ->

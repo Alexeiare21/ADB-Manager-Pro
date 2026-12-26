@@ -122,7 +122,7 @@ object Share {
                 .setKeySize(2048).setDigests(KeyProperties.DIGEST_NONE, KeyProperties.DIGEST_SHA256, KeyProperties.DIGEST_SHA384, KeyProperties.DIGEST_SHA512)
                 .setSignaturePaddings(KeyProperties.SIGNATURE_PADDING_RSA_PKCS1, KeyProperties.SIGNATURE_PADDING_RSA_PSS)
                 .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE, KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1).setRandomizedEncryptionRequired(false)
-                .setCertificateSubject(javax.security.auth.x500.X500Principal("CN=Android Device Manager")).build())
+                .setCertificateSubject(javax.security.auth.x500.X500Principal("CN=ADB Manager Pro")).build())
             generateKeyPair()
         }
         print = hex(MessageDigest.getInstance("SHA-256").digest(ks.getCertificate("share").encoded))
@@ -271,7 +271,7 @@ object Share {
             s.task = Tasks.run(if (list.size == 1) s.files.values.first().first else "${list.size} archivos", "De $who", "rx") {
                 total = s.files.values.sumOf { it.third }; note = "Recibiendo"
                 while (withTimeoutOrNull(5000) { s.done.await() } == null) if (System.currentTimeMillis() - s.at > 120_000) { session = null; throw IOException("$who dejó de enviar") }
-                "Guardado en Descargas, Android Device Manager, Recibidos"
+                "Guardado en Descargas, ADB Manager Pro, Recibidos"
             }
         }
         w.send(200, JSONObject().put("sessionId", s.id).put("files", JSONObject().apply { s.files.forEach { (k, v) -> put(k, v.second) } }).toString())
@@ -338,7 +338,7 @@ object Share {
     }
 
     private fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace("\"", "&quot;")
-    private const val CSS = "<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content='width=device-width'><title>Android Device Manager</title><style>body{font:17px system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;background:#f3f5f8;color:#14181f}a,button,input{font:inherit}h1{font-size:24px}h2{font-size:18px;margin-top:32px}.f{display:flex;justify-content:space-between;gap:16px;background:#fff;padding:16px;border-radius:14px;margin:8px 0;color:inherit;text-decoration:none;overflow-wrap:anywhere}.f:focus,button:focus,input:focus{outline:3px solid #1d4ed8}button{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:14px 22px}input{padding:13px;border:1px solid #98a2b3;border-radius:12px;max-width:100%;box-sizing:border-box}@media(prefers-color-scheme:dark){body{background:#0f1217;color:#e8ebf0}.f{background:#1a1f27}}</style>"
+    private const val CSS = "<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content='width=device-width'><title>ADB Manager Pro</title><style>body{font:17px system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;background:#f3f5f8;color:#14181f}a,button,input{font:inherit}h1{font-size:24px}h2{font-size:18px;margin-top:32px}.f{display:flex;justify-content:space-between;gap:16px;background:#fff;padding:16px;border-radius:14px;margin:8px 0;color:inherit;text-decoration:none;overflow-wrap:anywhere}.f:focus,button:focus,input:focus{outline:3px solid #1d4ed8}button{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:14px 22px}input{padding:13px;border:1px solid #98a2b3;border-radius:12px;max-width:100%;box-sizing:border-box}@media(prefers-color-scheme:dark){body{background:#0f1217;color:#e8ebf0}.f{background:#1a1f27}}</style>"
     private fun login(e: String) = "$CSS<h1>Escribe el PIN</h1><p>Lo muestra el teléfono que comparte los archivos.</p><p style='color:#c0352b'>$e</p><form method=post action=/entrar><input name=pin inputmode=numeric maxlength=4 autofocus autocomplete=off aria-label=PIN> <button>Entrar</button></form>"
     private fun index() = CSS + "<h1>${esc(alias)}</h1><h2>Descargar</h2>" +
         (webFiles.mapIndexed { i, f -> "<a class=f href='/bajar?n=$i'><span>${esc(f.name)}</span><span>${size(f.length())}</span></a>" }.joinToString("").ifBlank { "<p>El teléfono no ha elegido archivos.</p>" }) +

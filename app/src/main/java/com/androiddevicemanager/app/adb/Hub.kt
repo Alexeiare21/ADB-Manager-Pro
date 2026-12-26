@@ -22,6 +22,7 @@ import com.flyfishxu.kadb.Kadb
 import com.flyfishxu.kadb.exception.AdbAuthException
 import com.flyfishxu.kadb.exception.AdbPairAuthException
 import com.flyfishxu.kadb.usb.KadbUsb
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -130,9 +131,24 @@ object Hub {
     suspend fun connect(d: Device): Device {
         links[d.id]?.let { if (it.alive) return d }
         if (d.usb) return connectUsb(usb.firstOrNull { it.name() == d.host || usb.size == 1 } ?: throw IOException("Conecta el cable USB y vuelve a intentarlo"))
-        // La depuración inalámbrica cambia de puerto: si la red anuncia este equipo, manda ese puerto.
-        val now = found.firstOrNull { it.of(d) }
-        return connect(now?.host ?: d.host, now?.port ?: d.port)
+        var error: Throwable? = null
+        for ((host, port) in routes(d, found, saved)) try {
+            val (link, base) = open("$host:$port", false) { Kadb.create(host, port, connectTimeout = 7000) }
+            // Dos equipos pueden compartir número de serie, y el router puede dar la misma IP a otro: nunca se abre uno por otro.
+            if (d.serial.isNotEmpty() && base.id != d.id.substringBefore("@")) {
+                link.close(); error = error ?: IOException("En $host ahora responde otro equipo: ${base.name}. Búscalo en la lista de cercanos o añádelo por su IP actual.")
+                continue
+            }
+            return adopt(link, base.copy(host = host, port = port))
+        } catch (e: CancellationException) { throw e } catch (e: Throwable) { error = error ?: e }
+        throw error ?: IOException("No se encontró ${d.name}")
+    }
+
+    /** Dónde buscar un equipo guardado, por orden: su IP con el puerto que anuncie ahora, la última conocida y otras IP con su número de serie. */
+    fun routes(d: Device, found: List<Near>, saved: List<Device>): List<Pair<String, Int>> {
+        val same = found.filter { it.of(d) }
+        val others = same.filter { n -> n.host != d.host && saved.none { it.id != d.id && it.host == n.host } }
+        return (same.filter { it.host == d.host }.map { it.host to it.port } + (d.host to d.port) + others.map { it.host to it.port }).distinct()
     }
 
     suspend fun connect(host: String, port: Int): Device =
@@ -215,7 +231,7 @@ object Hub {
 
     private fun UsbDevice.name() = listOfNotNull(manufacturerName, productName).joinToString(" ").ifBlank { deviceName }
 
-    suspend fun pair(host: String, port: Int, code: String) = withContext(Dispatchers.IO) { Kadb.pair(host, port, code.trim(), "Android Device Manager") }
+    suspend fun pair(host: String, port: Int, code: String) = withContext(Dispatchers.IO) { Kadb.pair(host, port, code.trim(), "ADB Manager Pro") }
 
     /** Prueba el puerto indicado en cada dirección de la red local, sin insistir. */
     suspend fun scan(ports: List<Int>, onStep: (Float) -> Unit): List<Pair<String, Int>> = coroutineScope {

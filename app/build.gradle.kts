@@ -15,8 +15,8 @@ android {
         applicationId = "com.androiddevicemanager.app"
         minSdk = 29 // Android 10: primera versión cuyo Conscrypt permite emparejar por TLS 1.3.
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     // La clave está fuera de git (carpeta firma/). Sin ella se compila con la de depuración.

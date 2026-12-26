@@ -63,7 +63,7 @@ private fun qr(t: String): android.graphics.Bitmap { val m = QRCodeWriter().enco
             }
         }
         if (Share.texts.isNotEmpty()) Group("Textos recibidos") { Share.texts.forEach { (w, t) -> Line(Icons.AutoMirrored.Rounded.Message, t.take(200), "De $w. Toca para copiar") { copyText(t) } } }
-        Note("Lo recibido queda en Descargas, Android Device Manager, Recibidos.")
+        Note("Lo recibido queda en Descargas, ADB Manager Pro, Recibidos.")
     }
 }
 
@@ -75,7 +75,7 @@ private fun qr(t: String): android.graphics.Bitmap { val m = QRCodeWriter().enco
         Group("Este teléfono") {
             Line(Icons.Rounded.Badge, "Nombre en la red", name) { Ui.prompt = Prompt("Nombre en la red", "Nombre", name, "Guardar") { Share.alias = it; name = Share.alias } }
             Line(Icons.Rounded.FolderOpen, "Acceso a los archivos", if (files) "Permitido" else "Falta el permiso para copiar archivos", end = if (files) ({ Icon(Icons.Rounded.CheckCircle, "Permitido", tint = good) }) else null, onClick = if (files) null else ask)
-            Line(Icons.Rounded.Download, "Dónde se guarda todo", "Descargas, Android Device Manager", end = {})
+            Line(Icons.Rounded.Download, "Dónde se guarda todo", "Descargas, ADB Manager Pro", end = {})
         }
         Group("Ayuda") {
             Line(Icons.AutoMirrored.Rounded.HelpOutline, "Activar la depuración ADB") { Nav.go(Screen.Help) }

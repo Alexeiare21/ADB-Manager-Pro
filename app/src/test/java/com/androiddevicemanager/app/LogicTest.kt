@@ -79,4 +79,17 @@ class LogicTest {
         assertEquals(Kind.ANDROID_TV, Hub.kindOf("onn", "tv", "feature:android.software.leanback"))
         assertEquals(Kind.PHONE, Hub.kindOf("samsung", "phone", "feature:android.hardware.telephony\nfeature:android.hardware.touchscreen"))
     }
+
+    // ——— Equipos con el mismo número de serie
+    @Test fun noConfundeEquiposConElMismoNumeroDeSerie() {
+        val sala = Device("ABC12345|TV Box", "Sala", "192.168.1.10", 5555); val cuarto = Device("ABC12345|Otro", "Cuarto", "192.168.1.20", 5555)
+        val red = listOf(Near("adb-ABC12345", "192.168.1.20", 5555))
+        assertEquals(listOf("192.168.1.10" to 5555), Hub.routes(sala, red, listOf(sala, cuarto)))
+        assertEquals(listOf("192.168.1.10" to 5555, "192.168.1.20" to 5555), Hub.routes(sala, red, listOf(sala)))
+    }
+    @Test fun usaElPuertoQueAnunciaLaDepuracionInalambrica() {
+        val tel = Device("XYZ98765|Pixel", "Tel", "192.168.1.30", 41000)
+        assertEquals(listOf("192.168.1.30" to 42000, "192.168.1.30" to 41000), Hub.routes(tel, listOf(Near("adb-XYZ98765-a1", "192.168.1.30", 42000)), listOf(tel)))
+        assertEquals("192.168.1.31" to 42000, Hub.routes(tel, listOf(Near("adb-XYZ98765-a1", "192.168.1.31", 42000)), listOf(tel)).last())
+    }
 }

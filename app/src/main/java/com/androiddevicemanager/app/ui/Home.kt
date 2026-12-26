@@ -33,7 +33,7 @@ fun Kind.icon() = when (this) { Kind.PHONE, Kind.UNKNOWN -> Icons.Rounded.Smartp
         IconButton({ Nav.go(Screen.Settings) }) { Icon(Icons.Rounded.Settings, "Ajustes") }
     }) {
         val full: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
-        val near = Hub.found.filter { n -> Hub.saved.none { it.host == n.host || with(Hub) { n.of(it) } } && n.host != Hub.localIp() }
+        val near = Hub.found.filter { n -> Hub.saved.none { it.host == n.host || (with(Hub) { n.of(it) } && Hub.links[it.id] == null) } && n.host != Hub.localIp() }
         LazyVerticalGrid(GridCells.Adaptive(320.dp), contentPadding = PaddingValues(16.dp, 4.dp, 16.dp, 100.dp), horizontalArrangement = gap, verticalArrangement = gap) {
             items(Hub.usb.filter { u -> Hub.links.values.none { it.usb && it.key == u.deviceName } }, { "u${it.deviceName}" }, { GridItemSpan(maxLineSpan) }) { u ->
                 Box1(color = MaterialTheme.colorScheme.primaryContainer) {

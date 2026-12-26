@@ -1,4 +1,6 @@
-# Pruebas de la versión 1.0.0
+# Pruebas
+
+La 1.0.1 cambia el nombre de la app y corrige un fallo: con dos equipos del mismo número de serie, tocar uno podía abrir el otro. Se reprodujo y se comprobó el arreglo en los emuladores, junto con Fecha y hora y el traslado de la carpeta de descargas. El resto de la tabla se probó en la 1.0.0.
 
 Hechas el 26 de diciembre de 2026 con dos emuladores: un teléfono con Android 13 (donde corre la app) y un Android TV con Android 12 de tipo producción (`user`, sin root, con autorización obligatoria). La conexión ADB entre ambos es real, por red. No se usó ningún equipo físico.
 
@@ -19,7 +21,7 @@ Hechas el 26 de diciembre de 2026 con dos emuladores: un teléfono con Android 1
 | Página web con PIN | Rechaza el PIN malo, acepta el bueno, recibe un archivo idéntico |
 | Diseño | Teléfono, pantalla ancha y tema oscuro |
 
-19 pruebas unitarias y 7 instrumentadas, sin fallos. Las instrumentadas se ejecutaron con la compilación de depuración, antes de los últimos cambios de interfaz; las comprobaciones por pantalla, con la versión optimizada.
+21 pruebas unitarias y 7 instrumentadas, sin fallos. Las instrumentadas se ejecutaron con la compilación de depuración, antes de los últimos cambios de interfaz; las comprobaciones por pantalla, con la versión optimizada.
 
 ## Sin probar
 

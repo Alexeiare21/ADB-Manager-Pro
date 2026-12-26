@@ -1,4 +1,4 @@
-Android Device Manager usa estos proyectos. Gracias a quienes los mantienen.
+ADB Manager Pro usa estos proyectos. Gracias a quienes los mantienen.
 
 Kadb 2.2.0, Apache License 2.0
 github.com/flyfishxu/Kadb
