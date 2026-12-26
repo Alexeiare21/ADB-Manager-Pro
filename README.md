@@ -112,6 +112,30 @@ Más detalle: [ARCHITECTURE.md](ARCHITECTURE.md), [REPOSITORY_AUDIT.md](REPOSITO
 - La depuración inalámbrica con código va cifrada. El puerto 5555 clásico no: así funciona ADB. Úsalo solo en tu red de confianza.
 - Android o el fabricante pueden rechazar una app o bloquear una función. ADB Manager Pro no salta esas protecciones.
 
+## Créditos e inspiración
+
+ADB Manager Pro nació de usar otras apps y toparnos con sus límites: funciones reservadas a una suscripción o repartidas entre varias herramientas. Quisimos una sola aplicación, sin ataduras ni suscripciones. Pero la idea no salió de la nada, y queremos reconocer a quienes abrieron el camino.
+
+**Apps que nos inspiraron**
+
+- **ADB Ox** y **Pocket ADB**: administrar equipos Android desde el teléfono. Fueron el punto de partida.
+- [**ADB AppControl** y **ADB TV**](https://adbappcontrol.com/en/tv), de Cyber.Cat: administrar apps sin root, también en televisores.
+- [**Downloader**](https://www.aftvnews.com/downloader), de Elias Saba (AFTVnews): instalar en la TV con un código corto.
+- [**LocalSend**](https://github.com/localsend/localsend), de Tien Do Nam y colaboradores: compartir archivos por la red local. Hablamos su [protocolo público](https://github.com/localsend/protocol).
+
+**Proyectos que forman parte de la app**
+
+- [**Kadb**](https://github.com/flyfishxu/Kadb), de flyfishxu: el motor ADB. Apache-2.0.
+- [**scrcpy**](https://github.com/Genymobile/scrcpy), de Romain Vimont y Genymobile: la pantalla en vivo y el control. Usamos su servidor oficial sin cambios. Apache-2.0.
+- [**ZXing**](https://github.com/zxing/zxing), de sus autores: los códigos QR. Apache-2.0.
+- AndroidX, Jetpack Compose, Kotlin, Okio, BoringSSL y Bouncy Castle. Detalle en [Dependencias y licencias](https://github.com/Alexeiare21/ADB-Manager-Pro/blob/main/DEPENDENCIES_AND_LICENSES.md).
+
+**Proyectos abiertos que consultamos como referencia**, sin incorporar su código
+
+[LADB](https://github.com/tytydraco/LADB) (tytydraco), [ADB Explorer](https://github.com/Alex4SSB/ADB-Explorer) (Alex4SSB), [ADB Controller](https://github.com/imkamaran/AdbController) (imkamaran), [FastADB](https://github.com/byemaxx/FastADB) (byemaxx), [ADBKit](https://github.com/Drenzzz/ADBKit) (Drenzzz), [ReviveLink](https://github.com/bayazidzaman/ReviveLink) (bayazidzaman) y [Shizuku](https://github.com/RikkaApps/Shizuku) (RikkaApps). La lista completa está en la [auditoría de repositorios](https://github.com/Alexeiare21/ADB-Manager-Pro/blob/main/REPOSITORY_AUDIT.md).
+
+ADB Manager Pro es un proyecto independiente: ninguno de estos autores lo respalda ni está afiliado a él. Los nombres y marcas pertenecen a sus dueños. Si eres autor de alguna de estas apps y quieres corregir o completar tu mención, abre un [issue](https://github.com/Alexeiare21/ADB-Manager-Pro/issues).
+
 ## Estado
 
 Versión 1.0.1. Las capturas son reales, tomadas entre dos emuladores. **El cable USB y los equipos físicos aún están sin comprobar**; el detalle está en [PRUEBAS.md](PRUEBAS.md). Si algo falla en tu equipo, abre un *issue* con el modelo y una captura.
