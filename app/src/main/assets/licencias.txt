@@ -1,0 +1,27 @@
+Android Device Manager usa estos proyectos. Gracias a quienes los mantienen.
+
+Kadb 2.2.0, Apache License 2.0
+github.com/flyfishxu/Kadb
+
+scrcpy-server 5.2, Apache License 2.0
+Copyright (C) 2018 Genymobile, 2018-2026 Romain Vimont
+github.com/Genymobile/scrcpy
+
+BoringSSL (algoritmo SPAKE2), Apache License 2.0
+Copyright 2016 The BoringSSL Authors
+
+ZXing core 3.5.3, Apache License 2.0
+github.com/zxing/zxing
+
+AndroidX, Jetpack Compose y Kotlin, Apache License 2.0
+Copyright Google LLC, JetBrains s.r.o.
+
+Okio, Apache License 2.0
+Copyright 2013 Square, Inc.
+
+Bouncy Castle, licencia Bouncy Castle (tipo MIT)
+Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc.
+
+Texto de la Apache License 2.0: www.apache.org/licenses/LICENSE-2.0
+
+LocalSend es un proyecto independiente: esta app habla su protocolo público y no contiene código suyo.

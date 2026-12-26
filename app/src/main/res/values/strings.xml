@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Android Device Manager</string>
+    <string name="share_label">Enviar a un dispositivo</string>
+</resources>

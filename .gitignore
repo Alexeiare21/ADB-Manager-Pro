@@ -1,0 +1,15 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.apk
+*.aab
+
+# Firma: nunca se publica
+firma/
+*.p12
+*.jks
+*.keystore
+*.pem
+.env*
